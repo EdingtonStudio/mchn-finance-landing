@@ -514,26 +514,8 @@ a:hover { color: var(--white); }
 .media .container { position: relative; z-index: 1; }
 .hero { padding-block: clamp(4rem, 8vw, 9rem); }
 .hero__content { max-width: 760px; position: relative; z-index: 1; }
-/* Animated dune canvas — fills the hero, behind overlay + text, ignores pointer. */
-.hero__canvas {
-  position: absolute;
-  inset: 0;
-  z-index: -2;            /* sits ABOVE the photo (-3), below the overlay (-1) */
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
-  background: transparent; /* transparent so the photo shows through */
-  mix-blend-mode: screen;  /* gold strokes add light onto the photo */
-}
-/* The photo is the visible backdrop; the canvas shimmers on top of it. */
+/* Static photo backdrop fills the hero behind the overlay + text. */
 .hero__fallback { z-index: -3; opacity: 1; }
-/* No-JS / reduced-motion: keep the photo, drop the canvas. */
-.hero:not(.is-animated) .hero__canvas { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .hero__canvas { display: none !important; }
-  .hero .hero__fallback { opacity: 1 !important; }
-}
 .rule-top { border-top: 1px solid var(--line-soft); }
 .rule-gold { border-top: 1px solid var(--line); }
 .footer {
@@ -868,25 +850,41 @@ a:hover { color: var(--white); }
 /* ============================================================================
    V2 — FEATURE 3a: TOPOGRAPHIC CONTOUR DIVIDERS
    ============================================================================ */
-.topo {
+/* Scrolling banner divider (replaces the contour line dividers) */
+.marquee {
   position: relative;
   width: 100%;
-  height: clamp(56px, 8vw, 72px);
   overflow: hidden;
-  background: var(--black);
+  background: #0d0b08;
   border-top: 1px solid var(--line-soft);
   border-bottom: 1px solid var(--line-soft);
 }
-.topo__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* Static fallback: a single thin gold contour SVG, shown when no-JS or reduced-motion */
-.topo__static {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  display: block;
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
 }
-.topo.is-animated .topo__static { display: none; }
+.marquee--rev .marquee__track { animation-direction: reverse; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__seq {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding-block: clamp(0.7rem, 1.4vw, 1rem);
+}
+.marquee__item {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  font-size: clamp(0.7rem, 1.1vw, 0.82rem);
+  color: var(--grey-200);
+  white-space: nowrap;
+  padding-inline: 1.4rem;
+}
+.marquee__star { color: var(--gold); font-size: 0.7em; line-height: 1; }
+@keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
-  .topo__canvas { display: none !important; }
-  .topo__static { display: block !important; }
+  .marquee__track { animation: none; transform: translateX(-12%); }
 }
 
 /* ============================================================================
@@ -981,8 +979,6 @@ a:hover { color: var(--white); }
 <section class="media hero" id="hero" aria-labelledby="hero-title">
   <!-- Static fallback: the original photo. Shown when JS/canvas is unavailable or prefers-reduced-motion. -->
   <div class="media__bg hero__fallback" style="--bg:url('assets/MCHN-finance-1.png')" role="img" aria-label="Abstract gold-toned dunes and ridges on a near-black field"></div>
-  <!-- Animated gold dune contour field; painted by JS, sits below the overlay. -->
-  <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
   <div class="media__overlay"></div>
   <div class="container">
     <div class="hero__content">
@@ -1074,12 +1070,22 @@ a:hover { color: var(--white); }
   </div>
 </section>
 
-<!-- topo divider — entering The Approach -->
-<div class="topo" data-topo aria-hidden="true">
-  <canvas class="topo__canvas"></canvas>
-  <svg class="topo__static" viewBox="0 0 1200 64" preserveAspectRatio="none" focusable="false">
-    <path d="M0,40 C150,18 300,52 450,34 C600,16 750,46 900,32 C1050,20 1150,42 1200,30" fill="none" stroke="#e3a52e" stroke-opacity="0.5" stroke-width="1.5"/>
-  </svg>
+<!-- scrolling banner divider — entering The Approach -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span class="marquee__seq">
+      <span class="marquee__item">Build Wealth</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Protect Legacy</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Command the Future</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Operator-Built Finance</span><span class="marquee__star">✦</span>
+    </span>
+    <span class="marquee__seq">
+      <span class="marquee__item">Build Wealth</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Protect Legacy</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Command the Future</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Operator-Built Finance</span><span class="marquee__star">✦</span>
+    </span>
+  </div>
 </div>
 
 <!-- ===================== 4. THE APPROACH ===================== -->
@@ -1152,12 +1158,22 @@ a:hover { color: var(--white); }
   </div>
 </section>
 
-<!-- topo divider — entering Service Model -->
-<div class="topo" data-topo aria-hidden="true">
-  <canvas class="topo__canvas"></canvas>
-  <svg class="topo__static" viewBox="0 0 1200 64" preserveAspectRatio="none" focusable="false">
-    <path d="M0,34 C140,46 280,22 430,36 C580,50 720,24 880,38 C1030,50 1140,28 1200,40" fill="none" stroke="#e3a52e" stroke-opacity="0.5" stroke-width="1.5"/>
-  </svg>
+<!-- scrolling banner divider — entering Service Model -->
+<div class="marquee marquee--rev" aria-hidden="true">
+  <div class="marquee__track">
+    <span class="marquee__seq">
+      <span class="marquee__item">Fee-Only</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">100% Fiduciary</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Zero Commissions</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Tax-Aware Planning</span><span class="marquee__star">✦</span>
+    </span>
+    <span class="marquee__seq">
+      <span class="marquee__item">Fee-Only</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">100% Fiduciary</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Zero Commissions</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Tax-Aware Planning</span><span class="marquee__star">✦</span>
+    </span>
+  </div>
 </div>
 
 <!-- ===================== 5. SERVICE MODEL ===================== -->
@@ -1287,12 +1303,22 @@ a:hover { color: var(--white); }
   </div>
 </section>
 
-<!-- topo divider — entering The Standard -->
-<div class="topo" data-topo aria-hidden="true">
-  <canvas class="topo__canvas"></canvas>
-  <svg class="topo__static" viewBox="0 0 1200 64" preserveAspectRatio="none" focusable="false">
-    <path d="M0,32 C150,50 300,24 450,38 C600,52 760,26 910,36 C1050,46 1150,30 1200,34" fill="none" stroke="#e3a52e" stroke-opacity="0.5" stroke-width="1.5"/>
-  </svg>
+<!-- scrolling banner divider — entering The Standard -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span class="marquee__seq">
+      <span class="marquee__item">Operator Discipline</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Generational Capital</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Strategy Over Speculation</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Built to Outlast</span><span class="marquee__star">✦</span>
+    </span>
+    <span class="marquee__seq">
+      <span class="marquee__item">Operator Discipline</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Generational Capital</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Strategy Over Speculation</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Built to Outlast</span><span class="marquee__star">✦</span>
+    </span>
+  </div>
 </div>
 
 <!-- ===================== 7. THE STANDARD / FOUNDER ===================== -->
@@ -1319,12 +1345,22 @@ a:hover { color: var(--white); }
   </div>
 </section>
 
-<!-- topo divider — entering Waitlist -->
-<div class="topo" data-topo aria-hidden="true">
-  <canvas class="topo__canvas"></canvas>
-  <svg class="topo__static" viewBox="0 0 1200 64" preserveAspectRatio="none" focusable="false">
-    <path d="M0,38 C160,20 300,48 460,34 C610,21 740,46 900,33 C1040,22 1150,40 1200,32" fill="none" stroke="#e3a52e" stroke-opacity="0.5" stroke-width="1.5"/>
-  </svg>
+<!-- scrolling banner divider — entering Waitlist -->
+<div class="marquee marquee--rev" aria-hidden="true">
+  <div class="marquee__track">
+    <span class="marquee__seq">
+      <span class="marquee__item">Earn It</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Keep It</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Pass It On</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Plan Like an Operator</span><span class="marquee__star">✦</span>
+    </span>
+    <span class="marquee__seq">
+      <span class="marquee__item">Earn It</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Keep It</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Pass It On</span><span class="marquee__star">✦</span>
+      <span class="marquee__item">Plan Like an Operator</span><span class="marquee__star">✦</span>
+    </span>
+  </div>
 </div>
 
 <!-- ===================== 8. WAITLIST CTA ===================== -->
@@ -1551,251 +1587,5 @@ a:hover { color: var(--white); }
 })();
 </script>
 
-<!-- ===================== V2 — TOPOGRAPHIC DIVIDERS ===================== -->
-<script>
-(function () {
-  var topos = document.querySelectorAll('[data-topo]');
-  if (!topos.length) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return; // static SVG path stays; animate nothing
-
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  // Shared seeded value-noise (independent of hero's)
-  var perm = new Uint8Array(512);
-  (function () {
-    var p = [], i, s = 9157;
-    for (i = 0; i < 256; i++) p[i] = i;
-    for (i = 255; i > 0; i--) {
-      s = (s * 1664525 + 1013904223) & 0xffffffff;
-      var j = (s >>> 0) % (i + 1); var t = p[i]; p[i] = p[j]; p[j] = t;
-    }
-    for (i = 0; i < 512; i++) perm[i] = p[i & 255];
-  })();
-  function fade(t){return t*t*t*(t*(t*6-15)+10);}
-  function lerp(a,b,t){return a+(b-a)*t;}
-  function grad(h){return (h&7)/7*2-1;}
-  function noise2(x,y){
-    var xi=Math.floor(x)&255, yi=Math.floor(y)&255;
-    var xf=x-Math.floor(x), yf=y-Math.floor(y);
-    var u=fade(xf), v=fade(yf);
-    var aa=perm[perm[xi]+yi], ab=perm[perm[xi]+yi+1];
-    var ba=perm[perm[xi+1]+yi], bb=perm[perm[xi+1]+yi+1];
-    return lerp(lerp(grad(aa),grad(ba),u), lerp(grad(ab),grad(bb),u), v);
-  }
-
-  function makeTopo(el, seedOffset) {
-    var canvas = el.querySelector('.topo__canvas');
-    if (!canvas) return;
-    var ctx;
-    try { ctx = canvas.getContext('2d'); } catch (e) { return; }
-    if (!ctx) return;
-    el.classList.add('is-animated');
-
-    var W=0, H=0, cssW=0, cssH=0;
-    function resize() {
-      var r = el.getBoundingClientRect();
-      cssW = Math.max(1, r.width); cssH = Math.max(1, r.height);
-      W = Math.round(cssW*dpr); H = Math.round(cssH*dpr);
-      canvas.width = W; canvas.height = H;
-    }
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
-    var LINES = 5, LOOP = 22000; // slow, subtle
-    var running = false, rafId = null, t0 = null, inView = false;
-
-    function draw(now) {
-      if (!running) return;
-      if (t0 == null) t0 = now;
-      var phase = ((now - t0) % LOOP) / LOOP * Math.PI * 2;
-      var cp = Math.cos(phase), sp = Math.sin(phase);
-
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = '#110f0c';
-      ctx.fillRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.lineWidth = Math.max(1, dpr);
-
-      var step = W / 60;
-      for (var i = 0; i < LINES; i++) {
-        var ft = i / (LINES - 1);
-        var baseY = H * (0.25 + ft * 0.55);
-        var bright = 0.10 + 0.20 * ft;
-        ctx.beginPath();
-        var first = true;
-        for (var x = -step; x <= W + step; x += step) {
-          var nx = x / W;
-          var n = noise2(nx * 2.0 + cp * 0.4 + seedOffset, ft * 1.5 + sp * 0.3);
-          var y = baseY + n * H * 0.16;
-          if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = 'rgba(227,165,46,' + bright.toFixed(3) + ')';
-        ctx.stroke();
-      }
-      rafId = window.requestAnimationFrame(draw);
-    }
-    function start() { if (rafId == null && inView && !document.hidden) { running = true; t0 = null; rafId = requestAnimationFrame(draw); } }
-    function stop() { running = false; if (rafId != null) { cancelAnimationFrame(rafId); rafId = null; } }
-
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (ents) {
-        ents.forEach(function (e) { inView = e.isIntersecting; if (inView) start(); else stop(); });
-      }, { rootMargin: '120px 0px' });
-      io.observe(el);
-    } else { inView = true; start(); }
-
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stop(); else start();
-    });
-  }
-
-  topos.forEach(function (el, i) { makeTopo(el, i * 11.3); });
-})();
-</script>
-
-<!-- ===================== ANIMATED HERO DUNE FIELD ===================== -->
-<script>
-(function () {
-  var hero = document.getElementById('hero');
-  var canvas = document.getElementById('hero-canvas');
-  if (!hero || !canvas) return;
-
-  // Respect reduced-motion: leave the static photo fallback in place, animate nothing.
-  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  if (mq && mq.matches) return;
-
-  var ctx;
-  try { ctx = canvas.getContext('2d'); } catch (e) { ctx = null; }
-  if (!ctx) return; // graceful fallback: photo stays visible
-
-  hero.classList.add('is-animated');
-
-  // ---- Value-noise (seeded, smooth, tileable in time) --------------------
-  var perm = new Uint8Array(512);
-  (function seed() {
-    var p = [], i;
-    for (i = 0; i < 256; i++) p[i] = i;
-    var s = 1337;
-    for (i = 255; i > 0; i--) {
-      s = (s * 1664525 + 1013904223) & 0xffffffff;
-      var j = (s >>> 0) % (i + 1);
-      var t = p[i]; p[i] = p[j]; p[j] = t;
-    }
-    for (i = 0; i < 512; i++) perm[i] = p[i & 255];
-  })();
-  function fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function grad(h) { return (h & 7) / 7 * 2 - 1; } // pseudo-random value in [-1,1]
-  // 2D value noise
-  function noise2(x, y) {
-    var xi = Math.floor(x) & 255, yi = Math.floor(y) & 255;
-    var xf = x - Math.floor(x), yf = y - Math.floor(y);
-    var u = fade(xf), v = fade(yf);
-    var aa = perm[perm[xi] + yi];
-    var ab = perm[perm[xi] + yi + 1];
-    var ba = perm[perm[xi + 1] + yi];
-    var bb = perm[perm[xi + 1] + yi + 1];
-    var x1 = lerp(grad(aa), grad(ba), u);
-    var x2 = lerp(grad(ab), grad(bb), u);
-    return lerp(x1, x2, v); // [-1,1]
-  }
-
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var W = 0, H = 0, cssW = 0, cssH = 0;
-
-  function resize() {
-    var r = hero.getBoundingClientRect();
-    cssW = Math.max(1, r.width);
-    cssH = Math.max(1, r.height);
-    W = Math.round(cssW * dpr);
-    H = Math.round(cssH * dpr);
-    canvas.width = W;
-    canvas.height = H;
-  }
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
-
-  // ---- Animation ---------------------------------------------------------
-  var LINES = 64;            // number of contour lines
-  var LOOP = 14000;          // ms for one seamless cycle (~14s, calm pace)
-  var running = true, rafId = null, t0 = null;
-
-  function draw(now) {
-    if (!running) return;
-    if (t0 == null) t0 = now;
-    // Looping phase 0..2PI so sin/cos of it is perfectly periodic -> seamless loop.
-    var phase = ((now - t0) % LOOP) / LOOP * Math.PI * 2;
-    var cphase = Math.cos(phase), sphase = Math.sin(phase);
-
-    // Transparent clear — the photo backdrop shows through; we only paint moving gold light.
-    ctx.clearRect(0, 0, W, H);
-
-    // Warm radial glow toward lower-right, a slow drifting highlight over the dunes.
-    var gx = W * (0.66 + 0.06 * cphase), gy = H * (0.74 + 0.05 * sphase);
-    var glow = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * 0.6);
-    glow.addColorStop(0, 'rgba(227,165,46,0.12)');
-    glow.addColorStop(1, 'rgba(227,165,46,0)');
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, W, H);
-
-    // Additive gold strokes for a glowing screen-blend feel.
-    ctx.globalCompositeOperation = 'lighter';
-
-    var step = W / 110;                 // horizontal sampling resolution
-    var baseAmp = H * 0.17;             // vertical dune amplitude
-
-    for (var i = 0; i < LINES; i++) {
-      var ft = i / (LINES - 1);        // 0..1 top->bottom
-      var baseY = ft * H * 1.08 - H * 0.04;
-      // depth: deeper lines (lower) brighter + thicker, like dunes catching light
-      var bright = 0.07 + 0.40 * Math.pow(ft, 1.3);
-      ctx.lineWidth = Math.max(1, dpr) * (0.85 + ft * 1.15);
-      ctx.beginPath();
-      var first = true;
-      for (var x = -step; x <= W + step; x += step) {
-        var nx = x / W;
-        // Domain-warped, time-looping noise: phase enters as a 3rd dim via sin/cos.
-        var warp = noise2(nx * 1.6 + cphase * 0.6, ft * 1.4 + sphase * 0.4);
-        var n = noise2(nx * 2.4 + warp * 0.8 + cphase * 0.5,
-                       ft * 2.0 + sphase * 0.5 + warp * 0.3);
-        var n2 = noise2(nx * 5.0 - sphase * 0.4, ft * 3.0 + cphase * 0.3) * 0.35;
-        var y = baseY + (n + n2) * baseAmp * (0.6 + ft * 0.8);
-        if (first) { ctx.moveTo(x, y); first = false; }
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = 'rgba(227,165,46,' + bright.toFixed(3) + ')';
-      ctx.stroke();
-    }
-
-    rafId = window.requestAnimationFrame(draw);
-  }
-
-  function start() {
-    if (rafId == null) { running = true; rafId = window.requestAnimationFrame(draw); }
-  }
-  function stop() {
-    running = false;
-    if (rafId != null) { window.cancelAnimationFrame(rafId); rafId = null; }
-  }
-
-  // Pause when the tab is hidden; resume (without time-jump) when visible.
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { stop(); }
-    else { t0 = null; start(); }
-  });
-
-  // If the user flips on reduced-motion mid-session, stop and reveal the photo.
-  if (mq && mq.addEventListener) {
-    mq.addEventListener('change', function (e) {
-      if (e.matches) { stop(); hero.classList.remove('is-animated'); }
-      else { hero.classList.add('is-animated'); t0 = null; start(); }
-    });
-  }
-
-  start();
-})();
-</script>
 </body>
 </html>
