@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCHN Finance — Build wealth. Protect legacy. Command the future.</title>
+<meta name="description" content="MCHN Finance brings operator discipline to wealth-building. A fee-only, 100% fiduciary firm launching January 2027. Join the waitlist.">
+<style>
+/* ============================================================================
+   MCHN FINANCE — BRAND FONTS (@font-face)
+   ============================================================================ */
+/* Futura — display / headlines */
+@font-face{font-family:"FuturaStd";src:url("fonts/FuturaStd-Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap;}
+@font-face{font-family:"FuturaStd";src:url("fonts/FuturaStd-Book.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:"FuturaStd";src:url("fonts/FuturaStd-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:"FuturaStd";src:url("fonts/FuturaStd-Bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap;}
+/* Proto Mono — eyebrows / labels / chips / data / buttons / index numbers */
+@font-face{font-family:"Proto Mono";src:url("fonts/ProtoMono-Light.ttf") format("truetype");font-weight:300;font-style:normal;font-display:swap;}
+@font-face{font-family:"Proto Mono";src:url("fonts/ProtoMono-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:"Proto Mono";src:url("fonts/ProtoMono-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:"Proto Mono";src:url("fonts/ProtoMono-SemiBold.ttf") format("truetype");font-weight:600;font-style:normal;font-display:swap;}
+
+/* ============================================================================
+   MCHN FINANCE — DESIGN SYSTEM (inlined from design-system.css)
+   ============================================================================ */
+:root {
+  --black:      #110f0c;
+  --black-pure: #000000;
+  --gold:       #e3a52e;
+  --gold-dim:   #b9842296;
+  --white:      #ffffff;
+  --grey-100: #efeae1;
+  --grey-200: #d8d2c6;
+  --grey-300: #b3aa99;
+  --grey-400: #8c8474;
+  --surface-1: #181511;
+  --surface-2: #201c16;
+  --line:      rgba(227,165,46,0.22);
+  --line-soft: rgba(255,255,255,0.10);
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               Helvetica, Arial, sans-serif;
+  --font-display: "FuturaStd", "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+                  "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "Proto Mono", ui-monospace, "SF Mono", "JetBrains Mono", "Roboto Mono",
+               Menlo, Consolas, monospace;
+  --fs-display: clamp(2.75rem, 1.6rem + 5.6vw, 6rem);
+  --fs-h1:      clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
+  --fs-h2:      clamp(1.6rem, 1.2rem + 1.8vw, 2.5rem);
+  --fs-h3:      clamp(1.25rem, 1.05rem + 0.9vw, 1.6rem);
+  --fs-lead:    clamp(1.1rem, 1rem + 0.6vw, 1.4rem);
+  --fs-body:    clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-small:   0.9375rem;
+  --fs-label:   0.75rem;
+  --fs-index:   0.8125rem;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --space-8: 8rem;
+  --container: 1200px;
+  --container-narrow: 820px;
+  --radius: 2px;
+  --bracket: 18px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur: 0.25s;
+  --track-label: 0.18em;
+  --track-display: -0.02em;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--grey-200);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  font-weight: 400;
+  font-synthesis: none; /* never fake bold/oblique — only render the real font faces */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg, video { max-width: 100%; display: block; height: auto; }
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--white); }
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+:focus:not(:focus-visible) { outline: none; }
+.section { padding-block: var(--space-7); position: relative; }
+.section--tight { padding-block: var(--space-5); }
+.section--flush-top { padding-top: 0; }
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+.container--narrow { max-width: var(--container-narrow); }
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: var(--space-5); }
+.eyebrow,
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0 0 var(--space-3);
+}
+.eyebrow::before,
+.label-mono.has-tick::before {
+  content: "■";
+  font-size: 0.7em;
+  color: var(--gold);
+  line-height: 1;
+}
+.label-mono--muted { color: var(--grey-400); }
+.label-mono--muted::before { color: var(--grey-400); }
+.display {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  line-height: 1.02;
+  letter-spacing: var(--track-display);
+  font-weight: 700;
+  color: var(--white);
+  margin: 0 0 var(--space-4);
+  text-wrap: balance;
+}
+.headline {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0 0 var(--space-3);
+  text-wrap: balance;
+}
+.subhead {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--grey-100);
+  margin: 0 0 var(--space-3);
+}
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--grey-300);
+  max-width: 60ch;
+  margin: 0 0 var(--space-4);
+}
+.body { color: var(--grey-200); max-width: 65ch; }
+.muted { color: var(--grey-300); }
+.fine  { color: var(--grey-400); font-size: var(--fs-small); }
+.accent { color: var(--gold); }
+.index {
+  font-family: var(--font-mono);
+  font-size: var(--fs-index);
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  display: inline-block;
+}
+.btn {
+  --btn-pad-y: 0.85em;
+  --btn-pad-x: 1.6em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease),
+              color var(--dur) var(--ease),
+              border-color var(--dur) var(--ease),
+              transform var(--dur) var(--ease);
+  min-height: 44px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--gold); color: var(--black); border-color: var(--gold); }
+.btn--primary:hover { background: #f0b84c; color: var(--black); }
+.btn--outline { background: transparent; color: var(--gold); border-color: var(--gold); }
+.btn--outline:hover { background: var(--gold); color: var(--black); }
+.btn--ghost { background: transparent; color: var(--grey-200); border-color: transparent; padding-inline: 0.2em; }
+.btn--ghost:hover { color: var(--gold); }
+.btn--full { width: 100%; }
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey-200);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.55em 0.9em;
+  background: rgba(255,255,255,0.02);
+}
+.chip::before {
+  content: "";
+  width: 5px; height: 5px;
+  background: var(--gold);
+  display: inline-block;
+  flex: none;
+}
+.chips--inline { gap: 0; }
+.chips--inline .chip { border: 0; background: none; padding: 0.25em 0; }
+.chips--inline .chip::before { display: none; }
+.chips--inline .chip:not(:last-child)::after {
+  content: "·";
+  color: var(--gold);
+  margin-inline: 0.75em;
+}
+.panel {
+  position: relative;
+  background: var(--surface-1);
+  border: 1px solid var(--line-soft);
+  padding: var(--space-5);
+}
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: var(--bracket);
+  height: var(--bracket);
+  pointer-events: none;
+}
+.panel::before {
+  top: -1px; left: -1px;
+  border-top: 2px solid var(--gold);
+  border-left: 2px solid var(--gold);
+}
+.panel::after {
+  bottom: -1px; right: -1px;
+  border-bottom: 2px solid var(--gold);
+  border-right: 2px solid var(--gold);
+}
+.panel__inner { position: relative; }
+.panel__inner::before,
+.panel__inner::after {
+  content: "";
+  position: absolute;
+  width: var(--bracket);
+  height: var(--bracket);
+  pointer-events: none;
+}
+.panel__inner::before {
+  top: calc(-1 * var(--space-5) - 1px);
+  right: calc(-1 * var(--space-5) - 1px);
+  border-top: 2px solid var(--gold);
+  border-right: 2px solid var(--gold);
+}
+.panel__inner::after {
+  bottom: calc(-1 * var(--space-5) - 1px);
+  left: calc(-1 * var(--space-5) - 1px);
+  border-bottom: 2px solid var(--gold);
+  border-left: 2px solid var(--gold);
+}
+.numlist { list-style: none; margin: 0; padding: 0; }
+.numitem {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--line-soft);
+}
+.numitem:last-child { border-bottom: 1px solid var(--line-soft); }
+.numitem__body { min-width: 0; }
+.numitem__title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--white);
+  margin: 0 0 var(--space-1);
+}
+.numitem__text { color: var(--grey-300); margin: 0; max-width: 56ch; }
+.numitem__num {
+  font-family: var(--font-mono);
+  font-size: clamp(1.25rem, 1rem + 1.4vw, 2rem);
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+  text-align: right;
+  line-height: 1;
+  padding-top: 0.15em;
+}
+.rows { list-style: none; margin: 0; padding: 0; }
+.row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--line-soft);
+}
+.row:last-child { border-bottom: 1px solid var(--line-soft); }
+.row__title { font-weight: 600; color: var(--white); }
+.row__text  { color: var(--grey-300); margin-top: var(--space-1); }
+.tiers { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
+.tier {
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+}
+.tier--featured { border-color: var(--line); }
+.tier--featured::before {
+  content: "";
+  display: block;
+  height: 2px;
+  background: var(--gold);
+  margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-4);
+}
+.tier__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  color: var(--white);
+  margin: 0 0 var(--space-1);
+}
+.tier__tag {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 var(--space-3);
+}
+.tier__price {
+  font-size: var(--fs-h3);
+  color: var(--grey-100);
+  font-weight: 600;
+  margin: 0 0 var(--space-1);
+}
+.tier__price .accent { color: var(--gold); }
+.tier__min { color: var(--grey-400); font-size: var(--fs-small); margin: 0 0 var(--space-4); }
+.tier__list { list-style: none; margin: 0 0 var(--space-4); padding: 0; flex: 1; }
+.tier__list li {
+  position: relative;
+  padding-left: 1.5em;
+  margin-bottom: var(--space-2);
+  color: var(--grey-200);
+}
+.tier__list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.6em;
+  width: 6px; height: 6px;
+  background: var(--gold);
+}
+.tier__fee {
+  margin: 0 0 var(--space-4);
+  color: var(--grey-300);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+.fee-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+}
+.fee-table caption {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--grey-400);
+  margin-bottom: var(--space-2);
+}
+.fee-table th, .fee-table td {
+  text-align: left;
+  padding: 0.55em 0.5em;
+  border-bottom: 1px solid var(--line-soft);
+}
+.fee-table th { color: var(--grey-300); font-weight: 500; }
+.fee-table td { color: var(--grey-100); }
+.fee-table td.rate { color: var(--gold); text-align: right; }
+.fee-table th.rate { text-align: right; }
+.form { display: flex; flex-direction: column; gap: var(--space-2); max-width: 520px; }
+.field { display: flex; flex-direction: column; gap: 0.4em; }
+.field__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey-400);
+}
+.input {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  color: var(--white);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 0.85em 1em;
+  min-height: 48px;
+  width: 100%;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.input::placeholder { color: var(--grey-400); }
+.input:hover { border-color: var(--grey-400); }
+.input:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(227,165,46,0.05);
+}
+.form-confirm {
+  display: none;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  border: 1px solid var(--line);
+  background: rgba(227,165,46,0.06);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  max-width: 520px;
+}
+.form-confirm.is-visible { display: flex; }
+.form--inline { gap: var(--space-2); max-width: none; }
+@media (min-width: 768px) {
+  .form--inline { flex-direction: row; align-items: flex-end; }
+  .form--inline .field { flex: 1; }
+}
+.form-confirm::before { content: "✓"; color: var(--gold); font-weight: 700; }
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(17,15,12,0.78);
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+}
+.nav__logo { display: inline-flex; align-items: center; }
+.nav__logo svg { height: 30px; width: auto; }
+.nav__links { display: none; gap: var(--space-4); align-items: center; }
+.nav__links a {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey-300);
+}
+.nav__links a:hover { color: var(--white); }
+@media (min-width: 768px) { .nav__links { display: flex; } }
+.media { position: relative; isolation: isolate; background: var(--black); }
+.media__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--bg);
+  background-size: cover;
+  background-position: center;
+}
+.media__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(17,15,12,0.92) 0%, rgba(17,15,12,0.62) 48%, rgba(17,15,12,0.22) 100%),
+    linear-gradient(0deg, rgba(17,15,12,0.85) 0%, rgba(17,15,12,0.25) 58%, rgba(17,15,12,0.45) 100%);
+}
+.media__overlay--heavy { background: linear-gradient(0deg, rgba(17,15,12,0.88), rgba(17,15,12,0.78)); }
+/* Founder band over the bright MCHN-finance-5 texture — heavy, even darkening for full-width two-column text */
+.media__overlay--standard {
+  background:
+    linear-gradient(90deg, rgba(17,15,12,0.90) 0%, rgba(17,15,12,0.80) 50%, rgba(17,15,12,0.78) 100%),
+    linear-gradient(0deg, rgba(17,15,12,0.86) 0%, rgba(17,15,12,0.72) 60%, rgba(17,15,12,0.80) 100%);
+}
+.media .container { position: relative; z-index: 1; }
+.hero { padding-block: clamp(4rem, 8vw, 9rem); }
+.hero__content { max-width: 760px; position: relative; z-index: 1; }
+/* Animated dune canvas — fills the hero, behind overlay + text, ignores pointer. */
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -2;            /* sits ABOVE the photo (-3), below the overlay (-1) */
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  background: transparent; /* transparent so the photo shows through */
+  mix-blend-mode: screen;  /* gold strokes add light onto the photo */
+}
+/* The photo is the visible backdrop; the canvas shimmers on top of it. */
+.hero__fallback { z-index: -3; opacity: 1; }
+/* No-JS / reduced-motion: keep the photo, drop the canvas. */
+.hero:not(.is-animated) .hero__canvas { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero__canvas { display: none !important; }
+  .hero .hero__fallback { opacity: 1 !important; }
+}
+.rule-top { border-top: 1px solid var(--line-soft); }
+.rule-gold { border-top: 1px solid var(--line); }
+.footer {
+  border-top: 1px solid var(--line-soft);
+  padding-block: var(--space-6) var(--space-4);
+  color: var(--grey-400);
+  font-size: var(--fs-small);
+}
+.footer__top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+.footer__logo svg { height: 34px; width: auto; margin-bottom: var(--space-2); }
+.footer__contact a { color: var(--grey-200); }
+.footer__contact a:hover { color: var(--gold); }
+.footer__disclosures p { margin: 0 0 var(--space-2); max-width: 70ch; line-height: 1.6; }
+.footer__legal {
+  border-top: 1px solid var(--line-soft);
+  padding-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  justify-content: space-between;
+}
+.u-center { text-align: center; }
+.u-mt-3 { margin-top: var(--space-3); }
+.u-mt-4 { margin-top: var(--space-4); }
+.u-mt-5 { margin-top: var(--space-5); }
+.u-mb-0 { margin-bottom: 0; }
+.u-maxw-narrow { max-width: var(--container-narrow); margin-inline: auto; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: -999px; top: 0; z-index: 100;
+  background: var(--gold); color: var(--black);
+  padding: 0.6em 1em; font-family: var(--font-mono); font-size: var(--fs-label);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.skip-link:focus { left: var(--space-3); top: var(--space-2); color: var(--black); }
+.tier-foot { color: var(--grey-400); font-size: var(--fs-small); margin-top: var(--space-3); }
+.pullquote {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  color: var(--grey-100);
+  border-left: 2px solid var(--gold);
+  padding-left: var(--space-3);
+  margin: var(--space-5) 0 0;
+  line-height: 1.3;
+  max-width: 24ch;
+}
+.notfor { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
+.notfor li {
+  position: relative;
+  padding-left: 1.6em;
+  margin-bottom: var(--space-3);
+  color: var(--grey-300);
+  max-width: 62ch;
+}
+.notfor li::before {
+  content: "✕";
+  position: absolute; left: 0; top: 0;
+  color: var(--grey-400);
+  font-size: 0.85em;
+}
+.edge-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+@media (min-width: 768px) { .edge-grid { grid-template-columns: 1fr 1fr; } }
+.edge {
+  border-top: 1px solid var(--line-soft);
+  padding-top: var(--space-3);
+}
+.edge__mark { color: var(--gold); font-size: 1.1rem; margin-right: 0.4em; }
+.edge__title { font-weight: 600; color: var(--white); margin: 0 0 var(--space-1); }
+.edge__text { color: var(--grey-300); margin: 0; }
+.founder-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+@media (min-width: 768px) { .founder-grid { grid-template-columns: 1.1fr 0.9fr; } }
+.founder__img { border: 1px solid var(--line-soft); border-radius: var(--radius); }
+.founder__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--white);
+  margin: var(--space-4) 0 0.2em;
+}
+.founder__creds {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  margin: 0 0 var(--space-3);
+}
+@media (min-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .tiers  { grid-template-columns: 1fr 1fr; }
+  .footer__top { grid-template-columns: 1fr 1fr; }
+  .container { padding-inline: var(--space-4); }
+}
+/* ============================================================================
+   V2 — FEATURE 1: "FEE REALITY" CALCULATOR
+   ============================================================================ */
+.calc { margin-top: var(--space-4); }
+.calc__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+@media (min-width: 900px) { .calc__grid { grid-template-columns: 0.85fr 1.15fr; } }
+.calc__controls { display: flex; flex-direction: column; gap: var(--space-5); }
+.calc__control { display: block; }
+.calc__control-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.calc__control-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey-300);
+}
+.calc__readout {
+  font-family: var(--font-mono);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+/* Range input — gold accent, custom track/thumb, accessible focus */
+.calc__range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+.calc__range:focus { outline: none; }
+.calc__range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(227,165,46,0.45); }
+.calc__range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px rgba(227,165,46,0.45); }
+.calc__range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold) 0 var(--fill, 0%), var(--line-soft) var(--fill, 0%) 100%);
+}
+.calc__range::-moz-range-track { height: 2px; background: var(--line-soft); }
+.calc__range::-moz-range-progress { height: 2px; background: var(--gold); }
+.calc__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px; height: 16px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--black);
+  box-shadow: 0 0 0 1px var(--gold);
+  transition: box-shadow var(--dur) var(--ease);
+}
+.calc__range::-moz-range-thumb {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--black);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+.calc__range-scale {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--grey-400);
+  margin-top: 0.4em;
+}
+.calc__hint { color: var(--grey-400); font-size: var(--fs-small); margin: var(--space-2) 0 0; max-width: 46ch; }
+/* Output panels */
+.calc__outputs { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
+@media (min-width: 560px) { .calc__outputs { grid-template-columns: 1fr 1fr; } }
+.calc__card {
+  position: relative;
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+}
+.calc__card--mchn { border-color: var(--line); }
+.calc__card--mchn::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: -1px; left: -1px; right: -1px;
+  height: 2px;
+  background: var(--gold);
+}
+.calc__card-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--grey-300);
+  margin: 0 0 var(--space-1);
+}
+.calc__card--mchn .calc__card-label { color: var(--gold); }
+.calc__amount {
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 1.2rem + 2vw, 2.4rem);
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  margin: var(--space-1) 0 0.15em;
+}
+.calc__card--mchn .calc__amount { color: var(--gold); }
+.calc__effective {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--grey-400);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+.calc__effective b { color: var(--grey-200); font-weight: 600; }
+.calc__delta {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-4);
+}
+.calc__delta-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--grey-300);
+  margin: 0 0 var(--space-1);
+}
+.calc__delta-amount {
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  color: var(--gold);
+}
+.calc__delta-amount.is-negative { color: var(--grey-100); }
+.calc__delta-note { color: var(--grey-300); font-size: var(--fs-small); margin: var(--space-2) 0 0; max-width: 56ch; }
+.calc__disclaimer {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--grey-400);
+  margin: var(--space-5) 0 0;
+  max-width: 78ch;
+}
+
+/* ============================================================================
+   V2 — FEATURE 2: FIVE-PILLAR SCROLL-REVEAL DOSSIER
+   ============================================================================ */
+.dossier { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+@media (min-width: 720px) { .dossier { grid-template-columns: 1fr 1fr; gap: var(--space-4); } }
+.pillar {
+  position: relative;
+  background: var(--surface-1);
+  border: 1px solid var(--line-soft);
+  padding: var(--space-4);
+}
+/* corner brackets (top-left + bottom-right) echoing .panel */
+.pillar::before, .pillar::after {
+  content: "";
+  position: absolute;
+  width: 14px; height: 14px;
+  pointer-events: none;
+}
+.pillar::before { top: -1px; left: -1px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+.pillar::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+.pillar__index {
+  font-family: var(--font-mono);
+  font-size: var(--fs-index);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: var(--space-2);
+}
+.pillar__keyline {
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(1);
+  transform-origin: left center;
+  margin-bottom: var(--space-3);
+}
+.pillar__title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--white);
+  margin: 0 0 var(--space-1);
+}
+.pillar__text { color: var(--grey-300); margin: 0; }
+/* Animated state: only when JS marks .dossier--anim and motion is allowed */
+.dossier--anim .pillar { opacity: 0; transform: translateY(16px); }
+.dossier--anim .pillar__keyline { transform: scaleX(0); }
+.dossier--anim .pillar.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.dossier--anim .pillar.is-revealed .pillar__keyline {
+  transform: scaleX(1);
+  transition: transform 0.6s var(--ease) 0.15s;
+}
+
+/* ============================================================================
+   V2 — FEATURE 3a: TOPOGRAPHIC CONTOUR DIVIDERS
+   ============================================================================ */
+.topo {
+  position: relative;
+  width: 100%;
+  height: clamp(56px, 8vw, 72px);
+  overflow: hidden;
+  background: var(--black);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.topo__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* Static fallback: a single thin gold contour SVG, shown when no-JS or reduced-motion */
+.topo__static {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block;
+}
+.topo.is-animated .topo__static { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .topo__canvas { display: none !important; }
+  .topo__static { display: block !important; }
+}
+
+/* ============================================================================
+   V2 — FEATURE 3b: ROTATING CHALLENGE COIN (Founder section)
+   ============================================================================ */
+.standard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+@media (min-width: 880px) { .standard-grid { grid-template-columns: 1.2fr 0.8fr; } }
+.coin-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 280px;
+  order: -1;
+}
+@media (min-width: 880px) { .coin-stage { order: 0; } }
+.coin-img {
+  width: clamp(230px, 27vw, 360px);
+  height: auto;
+  /* soft drop shadow + faint gold halo so the struck coin sits on the dark band */
+  filter: drop-shadow(0 30px 46px rgba(0,0,0,0.68)) drop-shadow(0 0 64px rgba(227,165,46,0.20));
+  animation: coin-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes coin-float {
+  0%,100% { transform: translateY(-9px) rotate(-1.4deg); }
+  50%     { transform: translateY(9px)  rotate(1.4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coin-img { animation: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.001ms !important; animation: none !important; }
+}
+</style>
+</head>
+<body id="top">
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="#top" class="nav__logo" aria-label="MCHN Finance — home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 629.29 163.95" role="img" aria-label="MCHN Finance">
+          <defs><style>.mf-gold{fill:#e3a52e}.mf-white{fill:#fff}</style></defs>
+          <g>
+            <g>
+              <g>
+                <path class="mf-white" d="M205.47,71.27L216.91,3.9c.19-1.09,1.13-1.89,2.24-1.89h15.01c.95,0,1.8.59,2.13,1.47l11.71,31.19c.74,1.97,3.52,1.96,4.26,0l11.63-31.18c.33-.89,1.18-1.48,2.13-1.48h15.01c1.11,0,2.06.8,2.24,1.89l11.44,67.38c.24,1.39-.83,2.65-2.24,2.65h-13.95c-1.13,0-2.08-.82-2.25-1.94l-4.69-31.3c-.34-2.28-3.48-2.66-4.35-.53l-13.27,32.35c-.35.85-1.18,1.41-2.1,1.41h-4.36c-.94,0-1.78-.58-2.12-1.45l-12.46-31.99c-.85-2.17-4.02-1.82-4.37.49l-4.64,31.01c-.17,1.11-1.12,1.94-2.25,1.94h-13.95c-1.41,0-2.48-1.27-2.24-2.65Z"/>
+                <path class="mf-white" d="M354.97,20.62c0,1.89-2.18,2.95-3.66,1.77-3.57-2.85-7.69-4.27-12.36-4.27-2.8,0-5.39.51-7.77,1.53-2.38,1.02-4.44,2.4-6.15,4.15-1.72,1.75-3.07,3.83-4.05,6.25-.99,2.42-1.48,5.02-1.48,7.82s.49,5.5,1.48,7.92c.98,2.42,2.35,4.52,4.1,6.29,1.75,1.78,3.8,3.18,6.15,4.2,2.35,1.02,4.9,1.53,7.63,1.53,4.52,0,8.69-1.45,12.52-4.36,1.48-1.12,3.6-.02,3.6,1.83v17.03l-1.91.67c-2.86,1.02-5.53,1.77-8.01,2.24-2.48.48-4.93.72-7.35.72-4.96,0-9.71-.94-14.26-2.81-4.55-1.87-8.55-4.51-12.02-7.92-3.47-3.4-6.25-7.44-8.35-12.11-2.1-4.67-3.15-9.78-3.15-15.31s1.03-10.6,3.1-15.21c2.06-4.61,4.83-8.58,8.3-11.92,3.47-3.34,7.49-5.94,12.07-7.82,4.58-1.88,9.38-2.81,14.4-2.81,2.86,0,5.67.3,8.44.91,2.33.51,4.75,1.25,7.28,2.23.87.34,1.45,1.2,1.45,2.13v15.35Z"/>
+                <path class="mf-white" d="M390.82,29.76h22.45c1.26,0,2.27-1.02,2.27-2.27V4.28c0-1.26,1.02-2.27,2.27-2.27h14.15c1.26,0,2.27,1.02,2.27,2.27v67.38c0,1.26-1.02,2.27-2.27,2.27h-14.15c-1.26,0-2.27-1.02-2.27-2.27v-25.12c0-1.26-1.02-2.27-2.27-2.27h-22.45c-1.26,0-2.27,1.02-2.27,2.27v25.12c0,1.26-1.02,2.27-2.27,2.27h-14.15c-1.26,0-2.27-1.02-2.27-2.27V4.28c0-1.26,1.02-2.27,2.27-2.27h14.15c1.26,0,2.27,1.02,2.27,2.27v23.21c0,1.26,1.02,2.27,2.27,2.27Z"/>
+                <path class="mf-white" d="M449.31,71.65V4.28c0-1.26,1.02-2.27,2.27-2.27h15.32c.7,0,1.36.32,1.79.87l29.79,37.93c1.33,1.7,4.06.76,4.06-1.4V4.28c0-1.26,1.02-2.27,2.27-2.27h14.06c1.26,0,2.27,1.02,2.27,2.27v67.38c0,1.26-1.02,2.27-2.27,2.27h-15.22c-.7,0-1.36-.32-1.79-.87l-29.79-37.93c-1.33-1.7-4.06-.76-4.06,1.4v35.12c0,1.26-1.02,2.27-2.27,2.27h-14.15c-1.26,0-2.27-1.02-2.27-2.27Z"/>
+              </g>
+              <path class="mf-gold" d="M249.07,107.44h-19.1c-.77,0-1.4.63-1.4,1.4v8.89c0,.77.63,1.4,1.4,1.4h17.15c.77,0,1.4.63,1.4,1.4v12.6c0,.77-.63,1.4-1.4,1.4h-17.15c-.77,0-1.4.63-1.4,1.4v24.66c0,.77-.63,1.4-1.4,1.4h-15.39c-.77,0-1.4-.63-1.4-1.4v-67.16c0-.77.63-1.4,1.4-1.4h37.28c.77,0,1.4.63,1.4,1.4v12.6c0,.77-.63,1.4-1.4,1.4Z"/>
+              <path class="mf-gold" d="M277.65,93.44v67.16c0,.77-.63,1.4-1.4,1.4h-15.39c-.77,0-1.4-.63-1.4-1.4v-67.16c0-.77.63-1.4,1.4-1.4h15.39c.77,0,1.4.63,1.4,1.4Z"/>
+              <path class="mf-gold" d="M290.45,160.6v-67.16c0-.77.63-1.4,1.4-1.4h16.1c.43,0,.84.2,1.1.54l30.67,39.05c.82,1.05,2.5.47,2.5-.86v-37.32c0-.77.63-1.4,1.4-1.4h15.29c.77,0,1.4.63,1.4,1.4v67.16c0,.77-.63,1.4-1.4,1.4h-16.01c-.43,0-.84-.2-1.1-.54l-30.67-39.05c-.82-1.05-2.5-.47-2.5.86v37.32c0,.77-.63,1.4-1.4,1.4h-15.39c-.77,0-1.4-.63-1.4-1.4Z"/>
+              <path class="mf-gold" d="M415.17,149.84h-23.98c-.6,0-1.13.38-1.32.95l-3.53,10.26c-.19.57-.73.95-1.32.95h-16.36c-.98,0-1.66-.98-1.31-1.9l25.56-67.16c.21-.54.73-.9,1.31-.9h17.93c.58,0,1.1.36,1.31.9l25.56,67.16c.35.92-.33,1.9-1.31,1.9h-16.36c-.6,0-1.13-.38-1.32-.95l-3.53-10.26c-.19-.57-.73-.95-1.32-.95ZM410.69,134.16l-6.19-17.66c-.44-1.25-2.2-1.25-2.64,0l-6.19,17.66c-.32.91.36,1.86,1.32,1.86h12.38c.96,0,1.64-.95,1.32-1.86Z"/>
+              <path class="mf-gold" d="M445.86,160.6v-67.16c0-.77.63-1.4,1.4-1.4h16.1c.43,0,.84.2,1.1.54l30.67,39.05c.82,1.05,2.5.47,2.5-.86v-37.32c0-.77.63-1.4,1.4-1.4h15.29c.77,0,1.4.63,1.4,1.4v67.16c0,.77-.63,1.4-1.4,1.4h-16.01c-.43,0-.84-.2-1.1-.54l-30.67-39.05c-.82-1.05-2.5-.47-2.5.86v37.32c0,.77-.63,1.4-1.4,1.4h-15.39c-.77,0-1.4-.63-1.4-1.4Z"/>
+              <path class="mf-gold" d="M579.84,111.89c0,1.23-1.46,1.84-2.37,1.01-3.74-3.45-8.15-5.18-13.22-5.18-2.72,0-5.24.5-7.56,1.48-2.32.99-4.31,2.34-5.98,4.04-1.67,1.7-2.99,3.73-3.94,6.08-.96,2.35-1.44,4.89-1.44,7.61s.48,5.35,1.44,7.7c.96,2.35,2.29,4.39,3.99,6.12,1.7,1.73,3.7,3.09,5.98,4.08,2.29.99,4.76,1.48,7.42,1.48,4.87,0,9.34-1.74,13.38-5.22.9-.77,2.3-.12,2.3,1.07v17.26c0,.59-.38,1.12-.94,1.32l-.92.32c-2.78.99-5.38,1.72-7.79,2.18-2.41.46-4.79.7-7.14.7-4.83,0-9.45-.91-13.87-2.74-4.42-1.82-8.32-4.39-11.69-7.7-3.37-3.31-6.08-7.24-8.12-11.78-2.04-4.55-3.06-9.51-3.06-14.89s1-10.31,3.02-14.8c2.01-4.48,4.7-8.35,8.07-11.6,3.37-3.25,7.28-5.78,11.74-7.61,4.45-1.82,9.12-2.74,14.01-2.74,2.78,0,5.52.29,8.21.88,2.42.53,4.96,1.32,7.61,2.38.53.21.88.73.88,1.31v17.24Z"/>
+              <path class="mf-gold" d="M627.89,107.44h-18.82c-.77,0-1.4.63-1.4,1.4v8.89c0,.77.63,1.4,1.4,1.4h17.61c.77,0,1.4.63,1.4,1.4v12.6c0,.77-.63,1.4-1.4,1.4h-17.61c-.77,0-1.4.63-1.4,1.4v9.26c0,.77.63,1.4,1.4,1.4h18.82c.77,0,1.4.63,1.4,1.4v12.6c0,.77-.63,1.4-1.4,1.4h-37c-.77,0-1.4-.63-1.4-1.4v-67.16c0-.77.63-1.4,1.4-1.4h37c.77,0,1.4.63,1.4,1.4v12.6c0,.77-.63,1.4-1.4,1.4Z"/>
+            </g>
+            <g>
+              <path class="mf-gold" d="M96.41,1.15h0c36.64,0,66.39,29.75,66.39,66.39h-66.39V1.15h0Z" transform="translate(259.2 68.69) rotate(180)"/>
+              <path class="mf-gold" d="M0,82.68h0c44.85,0,81.27,36.42,81.27,81.27H0v-81.27H0Z" transform="translate(81.27 246.62) rotate(180)"/>
+              <polygon class="mf-gold" points="141.94 142.9 141.94 82.66 81.7 82.66 141.94 142.9"/>
+              <polygon class="mf-gold" points="81.11 82.26 81.11 1.15 0 1.15 81.11 82.26"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#approach">Approach</a>
+        <a href="#service-model">Service Model</a>
+        <a href="#the-standard">The Standard</a>
+        <a href="#waitlist">Waitlist</a>
+      </nav>
+      <a href="#waitlist" class="btn btn--outline">Join the Waitlist</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===================== 1. HERO ===================== -->
+<section class="media hero" id="hero" aria-labelledby="hero-title">
+  <!-- Static fallback: the original photo. Shown when JS/canvas is unavailable or prefers-reduced-motion. -->
+  <div class="media__bg hero__fallback" style="--bg:url('assets/MCHN-finance-1.png')" role="img" aria-label="Abstract gold-toned dunes and ridges on a near-black field"></div>
+  <!-- Animated gold dune contour field; painted by JS, sits below the overlay. -->
+  <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="media__overlay"></div>
+  <div class="container">
+    <div class="hero__content">
+      <p class="eyebrow">FINANCIAL READINESS · MCHN ECOSYSTEM</p>
+      <h1 class="display" id="hero-title">Build wealth.<br>Protect legacy.<br>Command the future.</h1>
+      <p class="lead">MCHN Finance brings operator discipline to wealth-building — turning hard-earned income into lasting financial sovereignty. Strategy from someone who has carried real consequence.</p>
+      <a href="#waitlist" class="btn btn--primary">Join the Waitlist</a>
+      <ul class="chips" aria-label="Firm credentials">
+        <li class="chip">Fee-Only</li>
+        <li class="chip">100% Fiduciary</li>
+        <li class="chip">Zero Commissions</li>
+        <li class="chip">All 50 States</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 2. POSITIONING / MISSION ===================== -->
+<section class="section" id="mission" aria-labelledby="mission-title">
+  <div class="container container--narrow">
+    <p class="label-mono label-mono--muted">/0.1 — Mission</p>
+    <h2 class="headline" id="mission-title">Wealth is earned, then engineered.</h2>
+    <p class="lead">MCHN Finance exists to turn earned income into enduring wealth — equipping operators and high performers with disciplined, real-world strategy to build, protect, and transfer capital across generations.</p>
+    <p class="body">Through hands-on planning and consulting, every dollar is deployed with intent: structured, automated, and engineered to outlast the mission. Not abstract markets. Tangible moves that compound into freedom.</p>
+    <blockquote class="pullquote">"Operator discipline. Generational capital."</blockquote>
+  </div>
+</section>
+
+<!-- ===================== 3. WHO IT'S FOR ===================== -->
+<section class="section rule-top" id="who" aria-labelledby="who-title">
+  <div class="container">
+    <p class="label-mono label-mono--muted">/0.2 — Who We Serve</p>
+    <h2 class="headline" id="who-title">Built for the standard you already hold.</h2>
+    <p class="lead">MCHN Finance serves high performers who hold every domain of their life to an uncompromising standard — and expect the same from their advisor.</p>
+
+    <ul class="numlist u-mt-4">
+      <li class="numitem">
+        <div class="numitem__body">
+          <h3 class="numitem__title">Executives</h3>
+          <p class="numitem__text">Especially those navigating equity compensation, RSUs, options, and deferred comp.</p>
+        </div>
+        <span class="numitem__num" aria-hidden="true">01</span>
+      </li>
+      <li class="numitem">
+        <div class="numitem__body">
+          <h3 class="numitem__title">Professional athletes</h3>
+          <p class="numitem__text">Managing peak career earnings and the decades that follow.</p>
+        </div>
+        <span class="numitem__num" aria-hidden="true">02</span>
+      </li>
+      <li class="numitem">
+        <div class="numitem__body">
+          <h3 class="numitem__title">Entrepreneurs &amp; business owners</h3>
+          <p class="numitem__text">Building enterprise value alongside personal wealth.</p>
+        </div>
+        <span class="numitem__num" aria-hidden="true">03</span>
+      </li>
+      <li class="numitem">
+        <div class="numitem__body">
+          <h3 class="numitem__title">Operators &amp; veterans</h3>
+          <p class="numitem__text">Who want an advisor who shares their background, their language, and their standard.</p>
+        </div>
+        <span class="numitem__num" aria-hidden="true">04</span>
+      </li>
+    </ul>
+
+    <p class="body u-mt-4">You're ready for a serious, ongoing fiduciary relationship — and you value structure, sovereignty, and a plan engineered to outlast you.</p>
+
+    <div class="grid-2 u-mt-5">
+      <div>
+        <h3 class="subhead">This is not for you if:</h3>
+        <ul class="notfor">
+          <li>You want a robo-advisor, a DIY app, or the cheapest algorithm on the market.</li>
+          <li>Your finances are simple and you don't need ongoing advisory.</li>
+          <li>You're shopping for commission products or speculative, get-rich-quick trades.</li>
+          <li>You're below our minimums and not yet ready for this level of engagement. We'll tell you honestly, and we'll be here when the time is right.</li>
+          <li>You want in-person, local-only service. We are 100% virtual, serving all 50 states.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="panel">
+          <div class="panel__inner">
+            <p class="eyebrow">The Standard</p>
+            <p class="subhead u-mb-0">We turn away those who aren't ready. That honesty is the standard.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- topo divider — entering The Approach -->
+<div class="topo" data-topo aria-hidden="true">
+  <canvas class="topo__canvas"></canvas>
+  <svg class="topo__static" viewBox="0 0 1200 64" preserveAspectRatio="none" focusable="false">
+    <path d="M0,40 C150,18 300,52 450,34 C600,16 750,46 900,32 C1050,20 1150,42 1200,30" fill="none" stroke="#e3a52e" stroke-opacity="0.5" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<!-- ===================== 4. THE APPROACH ===================== -->
+<section class="section" id="approach" aria-labelledby="approach-title">
+  <div class="container">
+    <p class="label-mono label-mono--muted">/0.3 — The Approach</p>
+    <h2 class="headline" id="approach-title">Strategy beats speculation. Every time.</h2>
+    <div class="grid-2 u-mt-3">
+      <div>
+        <p class="body">We are a fee-only fiduciary firm. Always. That means one duty — to you — with zero commissions, zero product conflicts, and zero hidden incentives. Every recommendation has to clear one bar: is this right for the client? Nothing else qualifies.</p>
+        <p class="body u-mt-3">Every advisory relationship is a full fiduciary engagement built around five-pillar planning — not a generic template, and not a product sale.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Five-Pillar Planning</p>
+        <p class="muted">A full fiduciary engagement is built across five operating pillars — each deliberate, each accounted for.</p>
+      </div>
+    </div>
+
+    <ul class="dossier" id="pillars" aria-label="Five-pillar planning dossier">
+      <li class="pillar">
+        <span class="pillar__index">/01 — Cash Flow</span>
+        <div class="pillar__keyline" aria-hidden="true"></div>
+        <h3 class="pillar__title">Cash flow &amp; financial foundation</h3>
+        <p class="pillar__text">Income structured and automated — every dollar deployed with intent before it can drift.</p>
+      </li>
+      <li class="pillar">
+        <span class="pillar__index">/02 — Investments &amp; Retirement Income</span>
+        <div class="pillar__keyline" aria-hidden="true"></div>
+        <h3 class="pillar__title">Investment &amp; retirement income strategy</h3>
+        <p class="pillar__text">Allocation and withdrawal engineered for the decades after peak earning, not the next quarter.</p>
+      </li>
+      <li class="pillar">
+        <span class="pillar__index">/03 — Tax</span>
+        <div class="pillar__keyline" aria-hidden="true"></div>
+        <h3 class="pillar__title">Tax planning &amp; CPA coordination</h3>
+        <p class="pillar__text">Proactive, year-round tax strategy coordinated directly with your CPA — not a once-a-year scramble.</p>
+      </li>
+      <li class="pillar">
+        <span class="pillar__index">/04 — Insurance / Risk</span>
+        <div class="pillar__keyline" aria-hidden="true"></div>
+        <h3 class="pillar__title">Insurance &amp; risk protection</h3>
+        <p class="pillar__text">Coverage reviewed and optimized to protect the foundation everything else is built on.</p>
+      </li>
+      <li class="pillar">
+        <span class="pillar__index">/05 — Estate &amp; Legacy</span>
+        <div class="pillar__keyline" aria-hidden="true"></div>
+        <h3 class="pillar__title">Estate planning &amp; legacy transfer</h3>
+        <p class="pillar__text">Capital structured to transfer across generations — engineered to outlast the mission.</p>
+      </li>
+    </ul>
+
+    <div class="edge-grid">
+      <div class="edge">
+        <h3 class="edge__title"><span class="edge__mark" aria-hidden="true">◈</span>Fee-only, fiduciary by design</h3>
+        <p class="edge__text">No commissions. No product conflicts. One standard, applied to every recommendation.</p>
+      </div>
+      <div class="edge">
+        <h3 class="edge__title"><span class="edge__mark" aria-hidden="true">◎</span>A net cost that beats the alternative</h3>
+        <p class="edge__text">Tax planning, CPA coordination, and proactive opportunity ID are built in — so the net effective value outperforms most competing advisors.</p>
+      </div>
+      <div class="edge">
+        <h3 class="edge__title"><span class="edge__mark" aria-hidden="true">✦</span>Operator-built</h3>
+        <p class="edge__text">Led by a CFP® professional, former Green Beret, and 160th SOAR pilot. Strategy from someone who has executed under real consequence.</p>
+      </div>
+      <div class="edge">
+        <h3 class="edge__title"><span class="edge__mark" aria-hidden="true">↑</span>100% virtual, all 50 states</h3>
+        <p class="edge__text">No geographic limits, no territorial conflicts — the same standard wherever you are.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- topo divider — entering Service Model -->
+<div class="topo" data-topo aria-hidden="true">
+  <canvas class="topo__canvas"></canvas>
+  <svg class="topo__static" viewBox="0 0 1200 64" preserveAspectRatio="none" focusable="false">
+    <path d="M0,34 C140,46 280,22 430,36 C580,50 720,24 880,38 C1030,50 1140,28 1200,40" fill="none" stroke="#e3a52e" stroke-opacity="0.5" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<!-- ===================== 5. SERVICE MODEL ===================== -->
+<section class="section" id="service-model" aria-labelledby="service-title">
+  <div class="container">
+    <p class="label-mono label-mono--muted">/0.4 — Service Model</p>
+    <h2 class="headline" id="service-title">Two tiers. One standard.</h2>
+    <p class="lead">Every client relationship is a full fiduciary advisory engagement. No volume tier. No reduced-service entry point. One fee. Total clarity.</p>
+
+    <div class="tiers u-mt-4">
+      <!-- ASCENT -->
+      <article class="tier">
+        <h3 class="tier__name">Ascent</h3>
+        <p class="tier__tag">Tier 1 — Complexity-Based</p>
+        <p class="tier__price"><span class="accent">From $500/mo</span></p>
+        <p class="tier__min">$6,000/yr minimum · Complexity-based</p>
+        <p class="tier__fee">Complexity-based, full fiduciary planning for high performers building toward their peak. Your fee is quoted to your specific financial complexity — income structure, equity compensation, business ownership, family dynamics, and existing planning needs. The intake assessment generates your fee range before the first meeting. No surprises.</p>
+        <ul class="tier__list">
+          <li>Personalized financial advice — full fiduciary</li>
+          <li>Comprehensive financial plan across all five pillars</li>
+          <li>Cash flow &amp; budget optimization</li>
+          <li>Tax planning &amp; CPA coordination</li>
+          <li>Equity comp, RSU &amp; deferred comp planning</li>
+          <li>Business owner &amp; contractor planning</li>
+          <li>Insurance review &amp; optimization</li>
+          <li>Estate planning coordination</li>
+          <li>Retirement income &amp; withdrawal strategy</li>
+          <li>Held-away portfolio review &amp; allocation recommendations</li>
+          <li>Live financial dashboard — full account aggregation &amp; net worth tracking</li>
+          <li>Minimum two advisor meetings per year, plus proactive outreach</li>
+        </ul>
+      </article>
+
+      <!-- APEX -->
+      <article class="tier tier--featured">
+        <h3 class="tier__name">Apex</h3>
+        <p class="tier__tag">Tier 2 — AUM-Only</p>
+        <p class="tier__price"><span class="accent">AUM-only</span></p>
+        <p class="tier__min">$500K minimum · One blended, tiered fee</p>
+        <p class="tier__fee">AUM-only. One blended fee covers the entire service stack — planning, tax, estate, insurance, and discretionary investment management.</p>
+        <table class="fee-table">
+          <caption>Tiered fee schedule (blended, like tax brackets)</caption>
+          <thead>
+            <tr><th scope="col">Assets Under Management</th><th scope="col" class="rate">Annual Rate</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Under $1M</td><td class="rate">1.50%</td></tr>
+            <tr><td>$1M – $5M</td><td class="rate">1.00%</td></tr>
+            <tr><td>$5M – $10M</td><td class="rate">0.75%</td></tr>
+            <tr><td>Above $10M</td><td class="rate">0.65%</td></tr>
+          </tbody>
+        </table>
+        <p class="tier__fee">One fee. No separate planning fee at any level. A $2M client pays 1.50% on the first $1M plus 1.00% on the next $1M — $25,000 total, a 1.25% blended rate. Billed monthly in arrears. One fee, total clarity.</p>
+        <p class="eyebrow">Everything in Ascent, plus</p>
+        <ul class="tier__list">
+          <li>Full discretionary investment management</li>
+          <li>Tax-loss harvesting &amp; strategic tax optimization</li>
+          <li>Comprehensive planning, tax, estate, and insurance — all under one fee</li>
+          <li>Private markets &amp; alternative investments <em>(on the roadmap)</em></li>
+        </ul>
+      </article>
+    </div>
+    <p class="tier-foot">Both tiers served by a Senior Advisor, CFP® professional.</p>
+  </div>
+</section>
+
+<!-- ===================== 6. THE FEE REALITY (interactive calculator) ===================== -->
+<section class="section rule-top" id="fee-reality" aria-labelledby="fee-reality-title">
+  <div class="container">
+    <p class="label-mono label-mono--muted">/0.5 — The Fee Reality</p>
+    <h2 class="headline" id="fee-reality-title">See the fee. All of it.</h2>
+    <p class="lead">Fee-only means nothing is hidden. Move the sliders to compare what you may be paying now against the MCHN Apex blended fee — strategy beats speculation, and clarity beats guesswork.</p>
+
+    <div class="calc" id="calc">
+      <div class="calc__grid">
+        <!-- CONTROLS -->
+        <div class="calc__controls">
+          <div class="calc__control">
+            <div class="calc__control-head">
+              <label class="calc__control-label" for="calc-assets">Portfolio / investable assets</label>
+              <output class="calc__readout" id="calc-assets-out" for="calc-assets">$1,000,000</output>
+            </div>
+            <input class="calc__range" type="range" id="calc-assets" name="assets"
+                   min="500000" max="10000000" step="50000" value="1000000"
+                   aria-describedby="calc-assets-out">
+            <div class="calc__range-scale" aria-hidden="true"><span>$500K</span><span>$10M</span></div>
+          </div>
+
+          <div class="calc__control">
+            <div class="calc__control-head">
+              <label class="calc__control-label" for="calc-fee">What you're paying now (all-in)</label>
+              <output class="calc__readout" id="calc-fee-out" for="calc-fee">1.50%</output>
+            </div>
+            <input class="calc__range" type="range" id="calc-fee" name="currentFee"
+                   min="0.50" max="2.50" step="0.05" value="1.50"
+                   aria-describedby="calc-fee-out calc-fee-hint">
+            <div class="calc__range-scale" aria-hidden="true"><span>0.50%</span><span>2.50%</span></div>
+            <p class="calc__hint" id="calc-fee-hint">Most people don't know their all-in cost — it can bundle advisory, fund/expense-ratio, and commission fees into one number.</p>
+          </div>
+        </div>
+
+        <!-- OUTPUTS -->
+        <div>
+          <div class="calc__outputs">
+            <div class="calc__card">
+              <p class="calc__card-label">Estimated current annual cost</p>
+              <p class="calc__amount" id="calc-current-amount">$15,000</p>
+              <p class="calc__effective">Effective blended <b id="calc-current-eff">1.50%</b></p>
+            </div>
+            <div class="calc__card calc__card--mchn">
+              <p class="calc__card-label">MCHN Apex · fee-only</p>
+              <p class="calc__amount" id="calc-mchn-amount">$15,000</p>
+              <p class="calc__effective">Effective blended <b id="calc-mchn-eff">1.50%</b></p>
+            </div>
+          </div>
+
+          <div class="calc__delta" aria-live="polite">
+            <p class="calc__delta-label" id="calc-delta-label">10-year difference</p>
+            <p class="calc__delta-amount" id="calc-delta-amount">$0</p>
+            <p class="calc__delta-note" id="calc-delta-note">At an identical fee, there's no difference. Adjust the sliders to compare.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="calc__disclaimer">Illustrative only. Assumes a static balance and does not project investment returns. Your current all-in cost may include advisory, fund, and commission fees. Actual MCHN Finance fees are disclosed in ADV Part 2A.</p>
+    </div>
+  </div>
+</section>
+
+<!-- topo divider — entering The Standard -->
+<div class="topo" data-topo aria-hidden="true">
+  <canvas class="topo__canvas"></canvas>
+  <svg class="topo__static" viewBox="0 0 1200 64" preserveAspectRatio="none" focusable="false">
+    <path d="M0,32 C150,50 300,24 450,38 C600,52 760,26 910,36 C1050,46 1150,30 1200,34" fill="none" stroke="#e3a52e" stroke-opacity="0.5" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<!-- ===================== 7. THE STANDARD / FOUNDER ===================== -->
+<section class="media section" id="the-standard" aria-labelledby="standard-title">
+  <div class="media__bg" style="--bg:url('assets/MCHN-finance-5.png')" role="img" aria-label="Golden dune texture, dark and gold-toned"></div>
+  <div class="media__overlay media__overlay--standard"></div>
+  <div class="container">
+    <p class="label-mono label-mono--muted">/0.6 — The Standard</p>
+    <h2 class="headline" id="standard-title">Operator-built finance.</h2>
+    <div class="standard-grid u-mt-3">
+      <div>
+        <p class="founder__name">Nick O'Kelly</p>
+        <p class="founder__creds">CFP® · RICP® · Green Beret · 160th SOAR Pilot</p>
+        <p class="body">Nick O'Kelly is a CFP® and RICP® professional who served as a Special Forces Green Beret and a 160th SOAR (Night Stalkers) pilot. He sets the vision, the culture, and the standard at MCHN Finance — and the standard he holds in every client relationship is the standard the firm is built around.</p>
+        <p class="body u-mt-3">The credibility here is structural, not borrowed. This is operator-built finance — strategy from someone who has carried real consequence and led where the cost of a wrong decision is absolute. That discipline doesn't disappear when the mission changes; it gets applied to your capital. Calm, earned authority. Strategic, never flashy. Confident, never loud. Built to be trusted with what matters most.</p>
+        <blockquote class="pullquote">"The discipline that built your career can build your wealth."</blockquote>
+      </div>
+      <div class="coin-stage" aria-hidden="true">
+        <img class="coin-img" id="challenge-coin"
+             src="assets/MCHN-coin.png"
+             alt="" width="1000" height="1011" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- topo divider — entering Waitlist -->
+<div class="topo" data-topo aria-hidden="true">
+  <canvas class="topo__canvas"></canvas>
+  <svg class="topo__static" viewBox="0 0 1200 64" preserveAspectRatio="none" focusable="false">
+    <path d="M0,38 C160,20 300,48 460,34 C610,21 740,46 900,33 C1040,22 1150,40 1200,32" fill="none" stroke="#e3a52e" stroke-opacity="0.5" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<!-- ===================== 8. WAITLIST CTA ===================== -->
+<section class="section" id="waitlist" aria-labelledby="waitlist-title">
+  <div class="container container--narrow">
+    <p class="label-mono label-mono--muted">/0.7 — Join the Waitlist</p>
+    <h2 class="headline" id="waitlist-title">Be first in line.</h2>
+    <p class="lead">MCHN Finance soft-launches in January 2027 — join the waitlist to secure early access and updates as we approach launch.</p>
+
+    <form class="form form--inline" id="waitlist-form" novalidate>
+      <div class="field">
+        <label class="field__label" for="wl-name">Name</label>
+        <input class="input" type="text" id="wl-name" name="name" placeholder="Full name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label class="field__label" for="wl-email">Email</label>
+        <input class="input" type="email" id="wl-email" name="email" placeholder="you@email.com" autocomplete="email" required>
+      </div>
+      <button type="submit" class="btn btn--primary">Join the Waitlist</button>
+    </form>
+    <p class="form-confirm" id="waitlist-confirm" role="status" aria-live="polite">You're on the list. We'll be in touch with launch updates.</p>
+
+    <p class="fine u-mt-3">Soft launch January 2027. No commitment. We'll only reach out with launch updates — never spam.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== 8. FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__logo" aria-hidden="false">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 629.29 163.95" role="img" aria-label="MCHN Finance">
+            <defs><style>.mf-gold-f{fill:#e3a52e}.mf-white-f{fill:#fff}</style></defs>
+            <g>
+              <g>
+                <g>
+                  <path class="mf-white-f" d="M205.47,71.27L216.91,3.9c.19-1.09,1.13-1.89,2.24-1.89h15.01c.95,0,1.8.59,2.13,1.47l11.71,31.19c.74,1.97,3.52,1.96,4.26,0l11.63-31.18c.33-.89,1.18-1.48,2.13-1.48h15.01c1.11,0,2.06.8,2.24,1.89l11.44,67.38c.24,1.39-.83,2.65-2.24,2.65h-13.95c-1.13,0-2.08-.82-2.25-1.94l-4.69-31.3c-.34-2.28-3.48-2.66-4.35-.53l-13.27,32.35c-.35.85-1.18,1.41-2.1,1.41h-4.36c-.94,0-1.78-.58-2.12-1.45l-12.46-31.99c-.85-2.17-4.02-1.82-4.37.49l-4.64,31.01c-.17,1.11-1.12,1.94-2.25,1.94h-13.95c-1.41,0-2.48-1.27-2.24-2.65Z"/>
+                  <path class="mf-white-f" d="M354.97,20.62c0,1.89-2.18,2.95-3.66,1.77-3.57-2.85-7.69-4.27-12.36-4.27-2.8,0-5.39.51-7.77,1.53-2.38,1.02-4.44,2.4-6.15,4.15-1.72,1.75-3.07,3.83-4.05,6.25-.99,2.42-1.48,5.02-1.48,7.82s.49,5.5,1.48,7.92c.98,2.42,2.35,4.52,4.1,6.29,1.75,1.78,3.8,3.18,6.15,4.2,2.35,1.02,4.9,1.53,7.63,1.53,4.52,0,8.69-1.45,12.52-4.36,1.48-1.12,3.6-.02,3.6,1.83v17.03l-1.91.67c-2.86,1.02-5.53,1.77-8.01,2.24-2.48.48-4.93.72-7.35.72-4.96,0-9.71-.94-14.26-2.81-4.55-1.87-8.55-4.51-12.02-7.92-3.47-3.4-6.25-7.44-8.35-12.11-2.1-4.67-3.15-9.78-3.15-15.31s1.03-10.6,3.1-15.21c2.06-4.61,4.83-8.58,8.3-11.92,3.47-3.34,7.49-5.94,12.07-7.82,4.58-1.88,9.38-2.81,14.4-2.81,2.86,0,5.67.3,8.44.91,2.33.51,4.75,1.25,7.28,2.23.87.34,1.45,1.2,1.45,2.13v15.35Z"/>
+                  <path class="mf-white-f" d="M390.82,29.76h22.45c1.26,0,2.27-1.02,2.27-2.27V4.28c0-1.26,1.02-2.27,2.27-2.27h14.15c1.26,0,2.27,1.02,2.27,2.27v67.38c0,1.26-1.02,2.27-2.27,2.27h-14.15c-1.26,0-2.27-1.02-2.27-2.27v-25.12c0-1.26-1.02-2.27-2.27-2.27h-22.45c-1.26,0-2.27,1.02-2.27,2.27v25.12c0,1.26-1.02,2.27-2.27,2.27h-14.15c-1.26,0-2.27-1.02-2.27-2.27V4.28c0-1.26,1.02-2.27,2.27-2.27h14.15c1.26,0,2.27,1.02,2.27,2.27v23.21c0,1.26,1.02,2.27,2.27,2.27Z"/>
+                  <path class="mf-white-f" d="M449.31,71.65V4.28c0-1.26,1.02-2.27,2.27-2.27h15.32c.7,0,1.36.32,1.79.87l29.79,37.93c1.33,1.7,4.06.76,4.06-1.4V4.28c0-1.26,1.02-2.27,2.27-2.27h14.06c1.26,0,2.27,1.02,2.27,2.27v67.38c0,1.26-1.02,2.27-2.27,2.27h-15.22c-.7,0-1.36-.32-1.79-.87l-29.79-37.93c-1.33-1.7-4.06-.76-4.06,1.4v35.12c0,1.26-1.02,2.27-2.27,2.27h-14.15c-1.26,0-2.27-1.02-2.27-2.27Z"/>
+                </g>
+                <path class="mf-gold-f" d="M249.07,107.44h-19.1c-.77,0-1.4.63-1.4,1.4v8.89c0,.77.63,1.4,1.4,1.4h17.15c.77,0,1.4.63,1.4,1.4v12.6c0,.77-.63,1.4-1.4,1.4h-17.15c-.77,0-1.4.63-1.4,1.4v24.66c0,.77-.63,1.4-1.4,1.4h-15.39c-.77,0-1.4-.63-1.4-1.4v-67.16c0-.77.63-1.4,1.4-1.4h37.28c.77,0,1.4.63,1.4,1.4v12.6c0,.77-.63,1.4-1.4,1.4Z"/>
+                <path class="mf-gold-f" d="M277.65,93.44v67.16c0,.77-.63,1.4-1.4,1.4h-15.39c-.77,0-1.4-.63-1.4-1.4v-67.16c0-.77.63-1.4,1.4-1.4h15.39c.77,0,1.4.63,1.4,1.4Z"/>
+                <path class="mf-gold-f" d="M290.45,160.6v-67.16c0-.77.63-1.4,1.4-1.4h16.1c.43,0,.84.2,1.1.54l30.67,39.05c.82,1.05,2.5.47,2.5-.86v-37.32c0-.77.63-1.4,1.4-1.4h15.29c.77,0,1.4.63,1.4,1.4v67.16c0,.77-.63,1.4-1.4,1.4h-16.01c-.43,0-.84-.2-1.1-.54l-30.67-39.05c-.82-1.05-2.5-.47-2.5.86v37.32c0,.77-.63,1.4-1.4,1.4h-15.39c-.77,0-1.4-.63-1.4-1.4Z"/>
+                <path class="mf-gold-f" d="M415.17,149.84h-23.98c-.6,0-1.13.38-1.32.95l-3.53,10.26c-.19.57-.73.95-1.32.95h-16.36c-.98,0-1.66-.98-1.31-1.9l25.56-67.16c.21-.54.73-.9,1.31-.9h17.93c.58,0,1.1.36,1.31.9l25.56,67.16c.35.92-.33,1.9-1.31,1.9h-16.36c-.6,0-1.13-.38-1.32-.95l-3.53-10.26c-.19-.57-.73-.95-1.32-.95ZM410.69,134.16l-6.19-17.66c-.44-1.25-2.2-1.25-2.64,0l-6.19,17.66c-.32.91.36,1.86,1.32,1.86h12.38c.96,0,1.64-.95,1.32-1.86Z"/>
+                <path class="mf-gold-f" d="M445.86,160.6v-67.16c0-.77.63-1.4,1.4-1.4h16.1c.43,0,.84.2,1.1.54l30.67,39.05c.82,1.05,2.5.47,2.5-.86v-37.32c0-.77.63-1.4,1.4-1.4h15.29c.77,0,1.4.63,1.4,1.4v67.16c0,.77-.63,1.4-1.4,1.4h-16.01c-.43,0-.84-.2-1.1-.54l-30.67-39.05c-.82-1.05-2.5-.47-2.5.86v37.32c0,.77-.63,1.4-1.4,1.4h-15.39c-.77,0-1.4-.63-1.4-1.4Z"/>
+                <path class="mf-gold-f" d="M579.84,111.89c0,1.23-1.46,1.84-2.37,1.01-3.74-3.45-8.15-5.18-13.22-5.18-2.72,0-5.24.5-7.56,1.48-2.32.99-4.31,2.34-5.98,4.04-1.67,1.7-2.99,3.73-3.94,6.08-.96,2.35-1.44,4.89-1.44,7.61s.48,5.35,1.44,7.7c.96,2.35,2.29,4.39,3.99,6.12,1.7,1.73,3.7,3.09,5.98,4.08,2.29.99,4.76,1.48,7.42,1.48,4.87,0,9.34-1.74,13.38-5.22.9-.77,2.3-.12,2.3,1.07v17.26c0,.59-.38,1.12-.94,1.32l-.92.32c-2.78.99-5.38,1.72-7.79,2.18-2.41.46-4.79.7-7.14.7-4.83,0-9.45-.91-13.87-2.74-4.42-1.82-8.32-4.39-11.69-7.7-3.37-3.31-6.08-7.24-8.12-11.78-2.04-4.55-3.06-9.51-3.06-14.89s1-10.31,3.02-14.8c2.01-4.48,4.7-8.35,8.07-11.6,3.37-3.25,7.28-5.78,11.74-7.61,4.45-1.82,9.12-2.74,14.01-2.74,2.78,0,5.52.29,8.21.88,2.42.53,4.96,1.32,7.61,2.38.53.21.88.73.88,1.31v17.24Z"/>
+                <path class="mf-gold-f" d="M627.89,107.44h-18.82c-.77,0-1.4.63-1.4,1.4v8.89c0,.77.63,1.4,1.4,1.4h17.61c.77,0,1.4.63,1.4,1.4v12.6c0,.77-.63,1.4-1.4,1.4h-17.61c-.77,0-1.4.63-1.4,1.4v9.26c0,.77.63,1.4,1.4,1.4h18.82c.77,0,1.4.63,1.4,1.4v12.6c0,.77-.63,1.4-1.4,1.4h-37c-.77,0-1.4-.63-1.4-1.4v-67.16c0-.77.63-1.4,1.4-1.4h37c.77,0,1.4.63,1.4,1.4v12.6c0,.77-.63,1.4-1.4,1.4Z"/>
+              </g>
+              <g>
+                <path class="mf-gold-f" d="M96.41,1.15h0c36.64,0,66.39,29.75,66.39,66.39h-66.39V1.15h0Z" transform="translate(259.2 68.69) rotate(180)"/>
+                <path class="mf-gold-f" d="M0,82.68h0c44.85,0,81.27,36.42,81.27,81.27H0v-81.27H0Z" transform="translate(81.27 246.62) rotate(180)"/>
+                <polygon class="mf-gold-f" points="141.94 142.9 141.94 82.66 81.7 82.66 141.94 142.9"/>
+                <polygon class="mf-gold-f" points="81.11 82.26 81.11 1.15 0 1.15 81.11 82.26"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <p class="muted">Build wealth. Protect legacy. Command the future.</p>
+        <p class="footer__contact">Questions before launch? Reach us at <a href="mailto:hello@mchnfinance.com">hello@mchnfinance.com</a></p>
+        <p class="label-mono label-mono--muted" style="margin-top:var(--space-3)">Fee-Only · 100% Fiduciary · Zero Commissions · 100% Virtual · All 50 States</p>
+      </div>
+      <div class="footer__disclosures">
+        <p>MCHN Finance is a pre-formation entity preparing to launch in January 2027. It is not yet a registered investment adviser, and no advisory relationship is created by visiting this page or joining the waitlist. All content on this site is general information only and does not constitute individualized financial, investment, tax, or legal advice. Upon launch, MCHN Finance will operate as a fee-only fiduciary firm, serving clients 100% virtually across all 50 states. Fees shown are illustrative and subject to formal disclosure in Form ADV Part 2A at launch.</p>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span>© 2027 MCHN Finance. All rights reserved.</span>
+      <span>Pre-formation · Launching January 2027</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('waitlist-form');
+  var confirm = document.getElementById('waitlist-confirm');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('wl-name');
+    var email = document.getElementById('wl-email');
+    if (!name.value.trim() || !email.value.trim() || !email.checkValidity()) {
+      (name.value.trim() ? email : name).focus();
+      return;
+    }
+    form.style.display = 'none';
+    confirm.classList.add('is-visible');
+    confirm.focus && confirm.focus();
+  });
+})();
+</script>
+
+<!-- ===================== V2 — FEE REALITY CALCULATOR ===================== -->
+<script>
+(function () {
+  var assets = document.getElementById('calc-assets');
+  var feeIn  = document.getElementById('calc-fee');
+  if (!assets || !feeIn) return;
+
+  var assetsOut = document.getElementById('calc-assets-out');
+  var feeOut    = document.getElementById('calc-fee-out');
+  var curAmt    = document.getElementById('calc-current-amount');
+  var curEff    = document.getElementById('calc-current-eff');
+  var mchnAmt   = document.getElementById('calc-mchn-amount');
+  var mchnEff   = document.getElementById('calc-mchn-eff');
+  var deltaAmt  = document.getElementById('calc-delta-amount');
+  var deltaLbl  = document.getElementById('calc-delta-label');
+  var deltaNote = document.getElementById('calc-delta-note');
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // MCHN Apex tiered/blended fee — like tax brackets, $500k floor enforced by slider min.
+  // 1.50% < $1M · 1.00% $1M–$5M · 0.75% $5M–$10M · 0.65% above $10M.
+  function mchnFee(a) {
+    var fee = 0;
+    fee += Math.min(a, 1000000) * 0.0150;
+    if (a > 1000000) fee += (Math.min(a, 5000000) - 1000000) * 0.0100;
+    if (a > 5000000) fee += (Math.min(a, 10000000) - 5000000) * 0.0075;
+    if (a > 10000000) fee += (a - 10000000) * 0.0065;
+    return fee;
+  }
+
+  function fmtMoney(n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+  function fmtPct(p) { return p.toFixed(2) + '%'; }
+
+  // Number count-up animation (respects reduced-motion → snaps instantly)
+  function animateNumber(el, from, to, render) {
+    if (reduce || from === to) { el.textContent = render(to); el._val = to; return; }
+    if (el._raf) cancelAnimationFrame(el._raf);
+    var start = null, dur = 520;
+    function frame(ts) {
+      if (start == null) start = ts;
+      var t = Math.min(1, (ts - start) / dur);
+      var e = 1 - Math.pow(1 - t, 3); // ease-out cubic
+      var v = from + (to - from) * e;
+      el.textContent = render(v);
+      if (t < 1) { el._raf = requestAnimationFrame(frame); }
+      else { el._val = to; el._raf = null; }
+    }
+    el._raf = requestAnimationFrame(frame);
+  }
+
+  function setFill(input) {
+    var pct = (input.value - input.min) / (input.max - input.min) * 100;
+    input.style.setProperty('--fill', pct + '%');
+  }
+
+  function update(animate) {
+    var a = parseFloat(assets.value);
+    var f = parseFloat(feeIn.value);
+    setFill(assets); setFill(feeIn);
+
+    assetsOut.textContent = fmtMoney(a);
+    feeOut.textContent = f.toFixed(2) + '%';
+
+    var current = a * (f / 100);
+    var mchn = mchnFee(a);
+    var curEffPct = current / a * 100;
+    var mchnEffPct = mchn / a * 100;
+    var diff = current - mchn;            // positive = MCHN cheaper
+    var tenYr = diff * 10;
+
+    var fromCur  = (animate && curAmt._val != null)  ? curAmt._val  : current;
+    var fromMchn = (animate && mchnAmt._val != null) ? mchnAmt._val : mchn;
+    var fromDelta= (animate && deltaAmt._val != null)? deltaAmt._val: Math.abs(tenYr);
+
+    animateNumber(curAmt, fromCur, current, fmtMoney);
+    animateNumber(mchnAmt, fromMchn, mchn, fmtMoney);
+    curEff.textContent = fmtPct(curEffPct);
+    mchnEff.textContent = fmtPct(mchnEffPct);
+
+    animateNumber(deltaAmt, fromDelta, Math.abs(tenYr), fmtMoney);
+
+    // Honest framing: never guarantee savings.
+    if (Math.abs(tenYr) < 1) {
+      deltaLbl.textContent = '10-year difference';
+      deltaAmt.classList.remove('is-negative');
+      deltaNote.textContent = 'At an identical effective fee, there is no difference over ten years.';
+    } else if (tenYr > 0) {
+      deltaLbl.textContent = '10-year difference · in your favor';
+      deltaAmt.classList.remove('is-negative');
+      deltaNote.textContent = 'Lower fees with MCHN Apex over ten years, assuming a static balance. Not a projection of returns or a guarantee of savings.';
+    } else {
+      deltaLbl.textContent = '10-year difference · MCHN costs more here';
+      deltaAmt.classList.add('is-negative');
+      deltaNote.textContent = 'At this input, MCHN Apex would cost more over ten years. We show it honestly — fee-only means full transparency, both ways.';
+    }
+  }
+
+  assets.addEventListener('input', function () { update(true); });
+  feeIn.addEventListener('input', function () { update(true); });
+  update(false); // initial render, no animation
+})();
+</script>
+
+<!-- ===================== V2 — FIVE-PILLAR SCROLL REVEAL ===================== -->
+<script>
+(function () {
+  var list = document.getElementById('pillars');
+  if (!list) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pillars = list.querySelectorAll('.pillar');
+  if (reduce || !('IntersectionObserver' in window)) return; // content already fully visible
+
+  list.classList.add('dossier--anim');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var i = parseInt(el.getAttribute('data-i'), 10) || 0;
+      el.style.transitionDelay = (i * 90) + 'ms';
+      el.classList.add('is-revealed');
+      io.unobserve(el);
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
+
+  pillars.forEach(function (p, i) { p.setAttribute('data-i', i); io.observe(p); });
+})();
+</script>
+
+<!-- ===================== V2 — TOPOGRAPHIC DIVIDERS ===================== -->
+<script>
+(function () {
+  var topos = document.querySelectorAll('[data-topo]');
+  if (!topos.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return; // static SVG path stays; animate nothing
+
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  // Shared seeded value-noise (independent of hero's)
+  var perm = new Uint8Array(512);
+  (function () {
+    var p = [], i, s = 9157;
+    for (i = 0; i < 256; i++) p[i] = i;
+    for (i = 255; i > 0; i--) {
+      s = (s * 1664525 + 1013904223) & 0xffffffff;
+      var j = (s >>> 0) % (i + 1); var t = p[i]; p[i] = p[j]; p[j] = t;
+    }
+    for (i = 0; i < 512; i++) perm[i] = p[i & 255];
+  })();
+  function fade(t){return t*t*t*(t*(t*6-15)+10);}
+  function lerp(a,b,t){return a+(b-a)*t;}
+  function grad(h){return (h&7)/7*2-1;}
+  function noise2(x,y){
+    var xi=Math.floor(x)&255, yi=Math.floor(y)&255;
+    var xf=x-Math.floor(x), yf=y-Math.floor(y);
+    var u=fade(xf), v=fade(yf);
+    var aa=perm[perm[xi]+yi], ab=perm[perm[xi]+yi+1];
+    var ba=perm[perm[xi+1]+yi], bb=perm[perm[xi+1]+yi+1];
+    return lerp(lerp(grad(aa),grad(ba),u), lerp(grad(ab),grad(bb),u), v);
+  }
+
+  function makeTopo(el, seedOffset) {
+    var canvas = el.querySelector('.topo__canvas');
+    if (!canvas) return;
+    var ctx;
+    try { ctx = canvas.getContext('2d'); } catch (e) { return; }
+    if (!ctx) return;
+    el.classList.add('is-animated');
+
+    var W=0, H=0, cssW=0, cssH=0;
+    function resize() {
+      var r = el.getBoundingClientRect();
+      cssW = Math.max(1, r.width); cssH = Math.max(1, r.height);
+      W = Math.round(cssW*dpr); H = Math.round(cssH*dpr);
+      canvas.width = W; canvas.height = H;
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    var LINES = 5, LOOP = 22000; // slow, subtle
+    var running = false, rafId = null, t0 = null, inView = false;
+
+    function draw(now) {
+      if (!running) return;
+      if (t0 == null) t0 = now;
+      var phase = ((now - t0) % LOOP) / LOOP * Math.PI * 2;
+      var cp = Math.cos(phase), sp = Math.sin(phase);
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#110f0c';
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineWidth = Math.max(1, dpr);
+
+      var step = W / 60;
+      for (var i = 0; i < LINES; i++) {
+        var ft = i / (LINES - 1);
+        var baseY = H * (0.25 + ft * 0.55);
+        var bright = 0.10 + 0.20 * ft;
+        ctx.beginPath();
+        var first = true;
+        for (var x = -step; x <= W + step; x += step) {
+          var nx = x / W;
+          var n = noise2(nx * 2.0 + cp * 0.4 + seedOffset, ft * 1.5 + sp * 0.3);
+          var y = baseY + n * H * 0.16;
+          if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = 'rgba(227,165,46,' + bright.toFixed(3) + ')';
+        ctx.stroke();
+      }
+      rafId = window.requestAnimationFrame(draw);
+    }
+    function start() { if (rafId == null && inView && !document.hidden) { running = true; t0 = null; rafId = requestAnimationFrame(draw); } }
+    function stop() { running = false; if (rafId != null) { cancelAnimationFrame(rafId); rafId = null; } }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (ents) {
+        ents.forEach(function (e) { inView = e.isIntersecting; if (inView) start(); else stop(); });
+      }, { rootMargin: '120px 0px' });
+      io.observe(el);
+    } else { inView = true; start(); }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else start();
+    });
+  }
+
+  topos.forEach(function (el, i) { makeTopo(el, i * 11.3); });
+})();
+</script>
+
+<!-- ===================== ANIMATED HERO DUNE FIELD ===================== -->
+<script>
+(function () {
+  var hero = document.getElementById('hero');
+  var canvas = document.getElementById('hero-canvas');
+  if (!hero || !canvas) return;
+
+  // Respect reduced-motion: leave the static photo fallback in place, animate nothing.
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (mq && mq.matches) return;
+
+  var ctx;
+  try { ctx = canvas.getContext('2d'); } catch (e) { ctx = null; }
+  if (!ctx) return; // graceful fallback: photo stays visible
+
+  hero.classList.add('is-animated');
+
+  // ---- Value-noise (seeded, smooth, tileable in time) --------------------
+  var perm = new Uint8Array(512);
+  (function seed() {
+    var p = [], i;
+    for (i = 0; i < 256; i++) p[i] = i;
+    var s = 1337;
+    for (i = 255; i > 0; i--) {
+      s = (s * 1664525 + 1013904223) & 0xffffffff;
+      var j = (s >>> 0) % (i + 1);
+      var t = p[i]; p[i] = p[j]; p[j] = t;
+    }
+    for (i = 0; i < 512; i++) perm[i] = p[i & 255];
+  })();
+  function fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function grad(h) { return (h & 7) / 7 * 2 - 1; } // pseudo-random value in [-1,1]
+  // 2D value noise
+  function noise2(x, y) {
+    var xi = Math.floor(x) & 255, yi = Math.floor(y) & 255;
+    var xf = x - Math.floor(x), yf = y - Math.floor(y);
+    var u = fade(xf), v = fade(yf);
+    var aa = perm[perm[xi] + yi];
+    var ab = perm[perm[xi] + yi + 1];
+    var ba = perm[perm[xi + 1] + yi];
+    var bb = perm[perm[xi + 1] + yi + 1];
+    var x1 = lerp(grad(aa), grad(ba), u);
+    var x2 = lerp(grad(ab), grad(bb), u);
+    return lerp(x1, x2, v); // [-1,1]
+  }
+
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, cssW = 0, cssH = 0;
+
+  function resize() {
+    var r = hero.getBoundingClientRect();
+    cssW = Math.max(1, r.width);
+    cssH = Math.max(1, r.height);
+    W = Math.round(cssW * dpr);
+    H = Math.round(cssH * dpr);
+    canvas.width = W;
+    canvas.height = H;
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  // ---- Animation ---------------------------------------------------------
+  var LINES = 64;            // number of contour lines
+  var LOOP = 14000;          // ms for one seamless cycle (~14s, calm pace)
+  var running = true, rafId = null, t0 = null;
+
+  function draw(now) {
+    if (!running) return;
+    if (t0 == null) t0 = now;
+    // Looping phase 0..2PI so sin/cos of it is perfectly periodic -> seamless loop.
+    var phase = ((now - t0) % LOOP) / LOOP * Math.PI * 2;
+    var cphase = Math.cos(phase), sphase = Math.sin(phase);
+
+    // Transparent clear — the photo backdrop shows through; we only paint moving gold light.
+    ctx.clearRect(0, 0, W, H);
+
+    // Warm radial glow toward lower-right, a slow drifting highlight over the dunes.
+    var gx = W * (0.66 + 0.06 * cphase), gy = H * (0.74 + 0.05 * sphase);
+    var glow = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * 0.6);
+    glow.addColorStop(0, 'rgba(227,165,46,0.12)');
+    glow.addColorStop(1, 'rgba(227,165,46,0)');
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    // Additive gold strokes for a glowing screen-blend feel.
+    ctx.globalCompositeOperation = 'lighter';
+
+    var step = W / 110;                 // horizontal sampling resolution
+    var baseAmp = H * 0.17;             // vertical dune amplitude
+
+    for (var i = 0; i < LINES; i++) {
+      var ft = i / (LINES - 1);        // 0..1 top->bottom
+      var baseY = ft * H * 1.08 - H * 0.04;
+      // depth: deeper lines (lower) brighter + thicker, like dunes catching light
+      var bright = 0.07 + 0.40 * Math.pow(ft, 1.3);
+      ctx.lineWidth = Math.max(1, dpr) * (0.85 + ft * 1.15);
+      ctx.beginPath();
+      var first = true;
+      for (var x = -step; x <= W + step; x += step) {
+        var nx = x / W;
+        // Domain-warped, time-looping noise: phase enters as a 3rd dim via sin/cos.
+        var warp = noise2(nx * 1.6 + cphase * 0.6, ft * 1.4 + sphase * 0.4);
+        var n = noise2(nx * 2.4 + warp * 0.8 + cphase * 0.5,
+                       ft * 2.0 + sphase * 0.5 + warp * 0.3);
+        var n2 = noise2(nx * 5.0 - sphase * 0.4, ft * 3.0 + cphase * 0.3) * 0.35;
+        var y = baseY + (n + n2) * baseAmp * (0.6 + ft * 0.8);
+        if (first) { ctx.moveTo(x, y); first = false; }
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(227,165,46,' + bright.toFixed(3) + ')';
+      ctx.stroke();
+    }
+
+    rafId = window.requestAnimationFrame(draw);
+  }
+
+  function start() {
+    if (rafId == null) { running = true; rafId = window.requestAnimationFrame(draw); }
+  }
+  function stop() {
+    running = false;
+    if (rafId != null) { window.cancelAnimationFrame(rafId); rafId = null; }
+  }
+
+  // Pause when the tab is hidden; resume (without time-jump) when visible.
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { stop(); }
+    else { t0 = null; start(); }
+  });
+
+  // If the user flips on reduced-motion mid-session, stop and reveal the photo.
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', function (e) {
+      if (e.matches) { stop(); hero.classList.remove('is-animated'); }
+      else { hero.classList.add('is-animated'); t0 = null; start(); }
+    });
+  }
+
+  start();
+})();
+</script>
+</body>
+</html>
